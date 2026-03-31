@@ -1,0 +1,59 @@
+import Navbar from "@/components/Navbar";
+import HeroSection from "@/components/HeroSection";
+import AboutSection from "@/components/AboutSection";
+import ParcoursSection from "@/components/ParcoursSection";
+import CompetencesSection from "@/components/CompetencesSection";
+import PassionsSection from "@/components/PassionsSection";
+import ProjetsSection from "@/components/ProjetsSection";
+import ContactSection from "@/components/ContactSection";
+import ParticlesBackground from "@/components/ParticlesBackground";
+import bgPattern from "@/assets/bg-pattern.jpg";
+import logoJb from "@/assets/logo-jb.png";
+
+const Index = () => {
+  return (
+    <div className="min-h-screen bg-background overflow-hidden relative">
+      {/* Global gamer virtual background */}
+      <img
+        src={bgPattern}
+        alt=""
+        className="fixed inset-0 w-full h-full object-cover opacity-[0.10] pointer-events-none z-0"
+        width={1920}
+        height={1080}
+      />
+      <div className="fixed inset-0 grid-overlay pointer-events-none z-0" />
+
+      {/* Animated particles */}
+      <ParticlesBackground />
+
+      {/* Persistent neon accent lines */}
+      <div className="neon-line fixed top-[20%] left-0 w-full z-0" />
+      <div className="neon-line-orange fixed top-[55%] left-0 w-full z-0" />
+      <div className="neon-line fixed top-[80%] left-0 w-full z-0" />
+
+      <div className="relative z-10">
+        <Navbar />
+        <HeroSection />
+        <AboutSection />
+        <ParcoursSection />
+        <CompetencesSection />
+        <PassionsSection />
+        <ProjetsSection />
+        <ContactSection />
+
+        {/* Footer */}
+        <footer className="py-8 px-6 text-center border-t border-border relative">
+          <div className="glow-orb w-[300px] h-[300px] bg-accent bottom-0 left-1/2 -translate-x-1/2" />
+          <div className="flex items-center justify-center gap-2 relative z-10">
+            <img src={logoJb} alt="JB" className="w-6 h-6" />
+            <p className="font-body text-xs text-muted-foreground">
+              © 2025 Jules Besnard
+            </p>
+          </div>
+        </footer>
+      </div>
+    </div>
+  );
+};
+
+export default Index;
